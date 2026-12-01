@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroBitIA — 50 Trucos de Windows + 12 Guías Gratis</title>
+  <meta name="description" content="Trucos de Windows, seguridad informática e IA sin tecnicismos para la Generación Disquete. Descarga gratis nuestras guías." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f1629;
+      --card-border: rgba(0, 240, 255, 0.22);
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --text: #f3f6ff;
+      --muted: #a6b3cc;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 42, 133, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+
+    .container { max-width: 520px; margin: 0 auto; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #070b14;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+
+    .brand-text { text-align: left; }
+    .brand-name { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.78rem; color: var(--cyan); font-weight: 600; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 { font-size: 1.48rem; line-height: 1.22; font-weight: 800; margin-bottom: 10px; }
+    h1 span { color: var(--cyan); }
+    .lead-copy { font-size: 0.93rem; color: var(--muted); margin-bottom: 14px; }
+
+    .bullets { list-style: none; margin-bottom: 16px; display: grid; gap: 7px; font-size: 0.9rem; }
+    .bullets li { display: flex; align-items: flex-start; gap: 8px; }
+    .check { color: var(--cyan); font-weight: 800; flex-shrink: 0; }
+
+    .optin-form { display: grid; gap: 10px; }
+    .input-field {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 11, 20, 0.85);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.18); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      color: #06101d;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.3);
+    }
+    .btn-primary:disabled { opacity: 0.7; cursor: wait; }
+
+    .privacy-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 2px; }
+    .status-msg { font-size: 0.85rem; text-align: center; min-height: 18px; color: var(--cyan); }
+
+    .offer-card {
+      background: linear-gradient(160deg, rgba(255, 42, 133, 0.14), rgba(15, 22, 41, 0.96));
+      border: 1px solid rgba(255, 42, 133, 0.42);
+    }
+    .offer-badge {
+      display: inline-block;
+      background: rgba(255, 42, 133, 0.18);
+      color: #ff77b1;
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .offer-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .btn-offer {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--magenta), #ff5c5c);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-top: 12px;
+      box-shadow: 0 8px 24px rgba(255, 42, 133, 0.3);
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin: 18px 0 10px;
+      text-align: center;
+    }
+    .links-grid { display: grid; gap: 9px; }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+    .link-item:hover { border-color: var(--cyan); }
+    .arrow { color: var(--cyan); font-weight: 800; }
+
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .social-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .social-pill:hover { color: var(--text); border-color: var(--cyan); }
+    footer { text-align: center; margin-top: 24px; font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="brand">
+      <div class="brand-icon">NB</div>
+      <div class="brand-text">
+        <div class="brand-name">NeuroBitIA</div>
+        <div class="brand-sub">Tecnología y seguridad sin tecnicismos · Generación Disquete</div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Descarga gratuita">
+      <div class="eyebrow">📥 Descarga instantánea en PDF · 100 % gratis</div>
+      <h1>Llévate los <span>50 Trucos de Windows</span> + 12 Guías Antiestafas</h1>
+      <p class="lead-copy">
+        Deja tu correo y accede al instante a los PDFs paso a paso (sin palabros técnicos ni programas raros).
+      </p>
+
+      <ul class="bullets">
+        <li><span class="check">✓</span><span>Atajos ocultos de Windows para trabajar el doble de rápido</span></li>
+        <li><span class="check">✓</span><span>Ajustes clave para frenar estafas en WhatsApp e IA</span></li>
+        <li><span class="check">✓</span><span>Cómo liberar espacio y proteger tus fotos para siempre</span></li>
+      </ul>
+
+      <form id="leadForm" class="optin-form">
+        <input
+          type="email"
+          id="emailInput"
+          name="email"
+          class="input-field"
+          placeholder="Escribe tu mejor correo electrónico..."
+          required
+          autocomplete="email"
+        />
+        <button type="submit" id="submitBtn" class="btn-primary">
+          📥 QUIERO LAS GUÍAS GRATIS AHORA
+        </button>
+        <div id="statusMsg" class="status-msg" role="status"></div>
+        <p class="privacy-note">
+          🔒 Cero spam. Solo recibirás tus guías y trucos prácticos de NeuroBitIA. Puedes darte de baja en 1 clic cuando quieras.
+        </p>
+      </form>
+    </section>
+
+    <section class="card offer-card" aria-label="Blindaje Total Digital">
+      <div class="offer-badge">🛡️ PACK COMPLETO · PAGO ÚNICO</div>
+      <h2 class="offer-title">Blindaje Total Digital — 29 €</h2>
+      <p class="lead-copy" style="margin-bottom: 10px;">
+        El método completo de 58 páginas + 7 documentos + 2 bonos (Plan de Rescate y Checklist Familiar) para proteger tu PC, móvil y familia en una sola tarde. Garantía de 7 días.
+      </p>
+      <a href="https://ko-fi.com/s/b5a3e3500c" target="_blank" rel="noopener noreferrer" class="btn-offer">
+        🛡️ VER BLINDAJE TOTAL DIGITAL (29 €) →
+      </a>
+    </section>
+
+    <h3 class="section-title">Accesos directos a guías populares</h3>
+    <nav class="links-grid" aria-label="Guías gratuitas">
+      <a class="link-item" href="https://neurobitia.systeme.io/guia_50_trucos_windows">
+        <span>⌨️ Guía: 50 Trucos Ocultos de Windows</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-item" href="https://neurobitia.systeme.io/guia-familia-palabra-secreta">
+        <span>🔐 Guía: Palabra Secreta contra Estafas IA</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-item" href="https://neurobitia.systeme.io/seguridad-2026">
+        <span>🛡️ Guía: Seguridad Digital 2026</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-item" href="https://neurobitia.systeme.io/guia-limpieza-windows">
+        <span>⚡ Guía: Limpieza y Velocidad en Windows</span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <div class="socials">
+      <a class="social-pill" href="https://www.facebook.com/NeuroBitIA" target="_blank" rel="noopener">Facebook</a>
+      <a class="social-pill" href="https://www.tiktok.com/@neurobitia" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-pill" href="https://www.instagram.com/neurobitiaoficial/" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-pill" href="https://www.youtube.com/@NeuroBitIAoficial" target="_blank" rel="noopener">YouTube</a>
+    </div>
+
+    <footer>
+      © NeuroBitIA · Leonardo Otaiza · Contacto: neurobitiaoficial@gmail.com
+    </footer>
+  </main>
+
+  <script>
+    const WEBHOOK_URL = "";
+    const THANK_YOU_URL = "./gracias.html";
+
+    const form = document.getElementById("leadForm");
+    const emailInput = document.getElementById("emailInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Preparando tus guías...";
+      statusMsg.textContent = "Conectando...";
+
+      const params = new URLSearchParams(window.location.search);
+      const origen = params.get("utm_source") || "LinkInBio-GitHub";
+
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, nombre: "", origen })
+          });
+        } catch (_) {}
+      }
+      window.location.href = THANK_YOU_URL;
+    });
+  </script>
+</body>
+</html>
