@@ -302,8 +302,10 @@
             body: JSON.stringify({ email, nombre: "", origen })
           });
         } catch (_) {}
+        window.location.href = THANK_YOU_URL;
+      } else {
+        window.location.href = "https://neurobitia.systeme.io/guia_50_trucos_windows";
       }
-      window.location.href = THANK_YOU_URL;
     });
   </script>
 </body>
