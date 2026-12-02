@@ -62,6 +62,7 @@
     }
     .btn-cyan { background: linear-gradient(90deg, var(--cyan), #38bdf8); color: #06101d; }
     .btn-magenta { background: linear-gradient(90deg, var(--magenta), #ff5c5c); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.15); }
     .slide-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .pill {
       padding: 7px 11px;
@@ -117,6 +118,12 @@
           <label for="handleInput">Marca / Pie</label>
           <input id="handleInput" value="@neurobitia · Generación Disquete" />
         </div>
+      </div>
+
+      <label for="logoFileInput">Logo en diapositivas (oficial NeuroBitIA precargado)</label>
+      <div class="row" style="align-items:center;">
+        <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp" style="padding:7px;font-size:0.8rem;" />
+        <button type="button" id="resetLogoBtn" class="btn btn-ghost" style="margin-top:0;padding:9px;font-size:0.8rem;">↺ Logo NeuroBitIA</button>
       </div>
 
       <label>2. Diapositiva actual</label>
@@ -298,6 +305,36 @@
       }
     ];
 
+    const OFFICIAL_LOGO_URL = "https://d1yei2z3i6k35z.cloudfront.net/10349418/6ae4595913dda7.07252572_NeuroBitIA-Logo.png";
+    let logoImg = null;
+    let logoExportSafe = false;
+
+    function loadLogoFromSrc(src, useCors = true) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        if (useCors && !src.startsWith("data:")) img.crossOrigin = "anonymous";
+        img.onload = () => resolve({ img, exportSafe: useCors || src.startsWith("data:") });
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function initLogo() {
+      const saved = localStorage.getItem("neurobitia_custom_logo");
+      if (saved) {
+        const res = await loadLogoFromSrc(saved, true);
+        if (res) { logoImg = res.img; logoExportSafe = true; drawSlide(); return; }
+      }
+      let res = await loadLogoFromSrc("./logo.png", true);
+      if (!res) res = await loadLogoFromSrc(OFFICIAL_LOGO_URL, true);
+      if (!res) res = await loadLogoFromSrc(OFFICIAL_LOGO_URL, false);
+      if (res) {
+        logoImg = res.img;
+        logoExportSafe = res.exportSafe;
+        drawSlide();
+      }
+    }
+
     let currentCarouselIdx = 0;
     let currentSlideIdx = 0;
 
@@ -447,22 +484,35 @@
       const contentX = cardX + innerPad;
       const contentW = cardW - innerPad * 2;
 
-      drawRoundRect(ctx, contentX, cardY + 56, 62, 62, 16);
-      const logoGrad = ctx.createLinearGradient(contentX, cardY + 56, contentX + 62, cardY + 118);
-      logoGrad.addColorStop(0, "#00f0ff");
-      logoGrad.addColorStop(1, "#ff2a85");
-      ctx.fillStyle = logoGrad;
-      ctx.fill();
-
-      ctx.fillStyle = "#070b14";
-      ctx.font = "900 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("NB", contentX + 31, cardY + 97);
+      const logoSize = 78;
+      const logoY = cardY + 48;
+      if (logoImg) {
+        ctx.save();
+        drawRoundRect(ctx, contentX, logoY, logoSize, logoSize, 18);
+        ctx.clip();
+        ctx.drawImage(logoImg, contentX, logoY, logoSize, logoSize);
+        ctx.restore();
+        drawRoundRect(ctx, contentX, logoY, logoSize, logoSize, 18);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "rgba(0, 240, 255, 0.7)";
+        ctx.stroke();
+      } else {
+        drawRoundRect(ctx, contentX, logoY, logoSize, logoSize, 18);
+        const logoGrad = ctx.createLinearGradient(contentX, logoY, contentX + logoSize, logoY + logoSize);
+        logoGrad.addColorStop(0, "#00f0ff");
+        logoGrad.addColorStop(1, "#ff2a85");
+        ctx.fillStyle = logoGrad;
+        ctx.fill();
+        ctx.fillStyle = "#070b14";
+        ctx.font = "900 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NB", contentX + logoSize / 2, logoY + 50);
+      }
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#f3f6ff";
-      ctx.font = "800 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-      ctx.fillText("NeuroBitIA", contentX + 80, cardY + 98);
+      ctx.font = "800 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText("NeuroBitIA", contentX + logoSize + 18, logoY + 50);
 
       const counterTxt = `0${idx + 1} / 0${slides.length}`;
       ctx.font = "800 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
@@ -545,11 +595,35 @@
     }
 
     function downloadCanvas(filename) {
-      const link = document.createElement("a");
-      link.download = filename;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      try {
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (err) {
+        alert("Para exportar en PNG con el logo local sin bloqueo CORS, sube tu logo 1 sola vez en el selector 'Logo en diapositivas' (quedará guardado en tu navegador).");
+      }
     }
+
+    document.getElementById("logoFileInput").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        try { localStorage.setItem("neurobitia_custom_logo", dataUrl); } catch (_) {}
+        const res = await loadLogoFromSrc(dataUrl, true);
+        if (res) { logoImg = res.img; logoExportSafe = true; drawSlide(); }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById("resetLogoBtn").onclick = () => {
+      localStorage.removeItem("neurobitia_custom_logo");
+      document.getElementById("logoFileInput").value = "";
+      logoImg = null;
+      initLogo();
+    };
 
     carouselSelect.onchange = () => loadCarousel(Number(carouselSelect.value));
     formatSelect.onchange = () => drawSlide();
@@ -576,6 +650,7 @@
     };
 
     init();
+    initLogo();
   </script>
 </body>
 </html>
