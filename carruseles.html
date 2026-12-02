@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Carruseles PNG — NeuroBitIA (0 €)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f1629;
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --text: #f3f6ff;
+      --muted: #9fb0cc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .app { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 4px; color: var(--cyan); }
+    .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--cyan); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #070b14;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-cyan { background: linear-gradient(90deg, var(--cyan), #38bdf8); color: #06101d; }
+    .btn-magenta { background: linear-gradient(90deg, var(--magenta), #ff5c5c); color: #fff; }
+    .slide-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .pill.active { background: rgba(0, 240, 255, 0.16); border-color: var(--cyan); color: var(--cyan); }
+    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    canvas {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .meta-bar {
+      width: 100%;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .meta-bar strong { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <h1>⚡ Generador de Carruseles NeuroBitIA</h1>
+      <p class="sub">100 % gratis · Sin Canva Pro · Exporta en PNG HD listo para FB, IG y TikTok</p>
+
+      <label for="carouselSelect">1. Elige Carrusel (10 precargados)</label>
+      <select id="carouselSelect"></select>
+
+      <div class="row">
+        <div>
+          <label for="formatSelect">Formato</label>
+          <select id="formatSelect">
+            <option value="1080x1350">4:5 IG / Facebook (1080×1350)</option>
+            <option value="1080x1920">9:16 TikTok / Stories (1080×1920)</option>
+          </select>
+        </div>
+        <div>
+          <label for="handleInput">Marca / Pie</label>
+          <input id="handleInput" value="@neurobitia · Generación Disquete" />
+        </div>
+      </div>
+
+      <label>2. Diapositiva actual</label>
+      <div id="slidePills" class="slide-pills"></div>
+
+      <label for="badgeInput">Etiqueta superior</label>
+      <input id="badgeInput" />
+
+      <label for="titleInput">Titular grande</label>
+      <textarea id="titleInput"></textarea>
+
+      <label for="bodyInput">Texto / Explicación</label>
+      <textarea id="bodyInput"></textarea>
+
+      <label for="footerCtaInput">Indicador inferior</label>
+      <input id="footerCtaInput" />
+
+      <button id="downloadOneBtn" class="btn btn-cyan">📥 Descargar esta Diapositiva (PNG HD)</button>
+      <button id="downloadAllBtn" class="btn btn-magenta">🚀 Descargar las 7 Diapositivas del Carrusel</button>
+    </aside>
+
+    <main class="panel preview-wrap">
+      <div id="metaBar" class="meta-bar"></div>
+      <canvas id="slideCanvas" width="1080" height="1350"></canvas>
+    </main>
+  </div>
+
+  <script>
+    const CAROUSELS = [
+      {
+        id: "01_atajos_windows",
+        name: "#1 — 5 Atajos de Windows (TRUCOS)",
+        keyword: "TRUCOS",
+        url: "neurobitia.systeme.io/guia_50_trucos_windows",
+        slides: [
+          { badge: "GUÍA RÁPIDA · WINDOWS", title: "5 ATAJOS DE WINDOWS QUE EL 90 % NO USA", body: "Guárdalo antes de perderlo y pruébalos hoy mismo en tu ordenador.", cta: "Desliza para ver los 5 →", isCover: true },
+          { badge: "ATAJO 01", title: "WIN + V\nHistorial del Portapapeles", body: "Recupera todo lo que copiaste antes (enlaces, textos y capturas) y fija con chincheta tus datos frecuentes.", cta: "Siguiente atajo →" },
+          { badge: "ATAJO 02", title: "CTRL + SHIFT + T\nRevive Pestañas Cerradas", body: "¿Cerraste una web importante por accidente? Esta combinación la vuelve a abrir al instante.", cta: "Siguiente atajo →" },
+          { badge: "ATAJO 03", title: "WIN + SHIFT + S\nRecorte de Pantalla", body: "Captura solo el trozo de pantalla que necesitas sin instalar ningún programa externo.", cta: "Siguiente atajo →" },
+          { badge: "ATAJO 04", title: "WIN + L\nBloqueo en 1 Segundo", body: "¿Te levantas de tu escritorio? Bloquea tu ordenador al instante para proteger tus archivos.", cta: "Último atajo →" },
+          { badge: "ATAJO 05", title: "WIN + . (PUNTO)\nPanel de Emojis y Símbolos", body: "Inserta emojis, símbolos de euro y caracteres especiales desde cualquier documento o correo.", cta: "Regalo final →" },
+          { badge: "📥 DESCARGA GRATIS", title: "¿QUIERES LOS 50 TRUCOS COMPLETOS EN PDF?", body: "Comenta la palabra TRUCOS aquí abajo y te envío la guía gratis ahora mismo por mensaje (o entra al enlace de mi perfil).", cta: "👇 COMENTA: TRUCOS", isCta: true }
+        ]
+      },
+      {
+        id: "02_estafas_whatsapp",
+        name: "#2 — 5 Señales Estafa WhatsApp (SEGURIDAD)",
+        keyword: "SEGURIDAD",
+        url: "neurobitia.systeme.io/seguridad-2026",
+        slides: [
+          { badge: "ALERTA · CIBERSEGURIDAD", title: "5 SEÑALES DE QUE ESE WHATSAPP ES UNA ESTAFA", body: "Guárdalo y compártelo hoy mismo con tus padres y tu familia.", cta: "Desliza para protegerte →", isCover: true },
+          { badge: "SEÑAL 01", title: "Prisa extrema o emergencia falsa", body: "\"Mamá, rompí el móvil, hazme un Bizum ya\". Siempre buscan que actúes con nervios sin pensar.", cta: "Siguiente señal →" },
+          { badge: "SEÑAL 02", title: "Prefijos extranjeros desconocidos", body: "Mensajes o llamadas desde países donde no conoces a nadie ofreciendo dinero fácil o premios.", cta: "Siguiente señal →" },
+          { badge: "SEÑAL 03", title: "Enlaces raros fingiendo ser tu banco", body: "Tu banco NUNCA te pide contraseñas por WhatsApp ni usa direcciones con letras extrañas.", cta: "Siguiente señal →" },
+          { badge: "SEÑAL 04", title: "Te piden un código de 6 dígitos", body: "Si llega un SMS con un código y alguien te lo pide \"por error\", están intentando robarte la cuenta.", cta: "Regla clave →" },
+          { badge: "REGLA DE ORO", title: "Cuelga y llama tú al número de siempre", body: "Ante cualquier duda: NO pulses enlaces, no transfieras dinero y confirma siempre por llamada normal.", cta: "Guía gratis →" },
+          { badge: "🛡️ GUÍA GRATUITA", title: "DESCARGA LA GUÍA DE SEGURIDAD 2026", body: "Comenta SEGURIDAD aquí abajo y te envío gratis el PDF explicado paso a paso sin tecnicismos.", cta: "👇 COMENTA: SEGURIDAD", isCta: true }
+        ]
+      },
+      {
+        id: "03_palabra_secreta",
+        name: "#3 — Palabra Secreta Familiar (FAMILIA)",
+        keyword: "FAMILIA",
+        url: "neurobitia.systeme.io/guia-familia-palabra-secreta",
+        slides: [
+          { badge: "PROTECCIÓN FAMILIAR · IA", title: "LA PALABRA SECRETA QUE FRENA ESTAFAS DE IA", body: "Solo tarda 60 segundos y protege a tus padres contra voces clonadas.", cta: "Cómo montarla →", isCover: true },
+          { badge: "EL PELIGRO ACTUAL", title: "3 segundos de audio bastan", body: "Hoy un estafador puede clonar tu voz con IA desde un audio de WhatsApp y llamar a tu familia pidiendo dinero.", cta: "Paso 1 →" },
+          { badge: "PASO 01", title: "Elige una palabra absurda", body: "Algo que nadie pueda adivinar mirando tus redes sociales (por ejemplo: \"Croqueta azul\" o \"Tenedor verde\").", cta: "Paso 2 →" },
+          { badge: "PASO 02", title: "Compártela solo en persona", body: "No la escribas en chats ni correos. Acuérdala con tu familia en persona o en una comida.", cta: "Paso 3 →" },
+          { badge: "PASO 03", title: "La regla innegociable en casa", body: "Si alguien llama pidiendo dinero o claves y NO sabe la palabra secreta: se cuelga en el acto.", cta: "Paso 4 →" },
+          { badge: "PASO 04", title: "Confirma llamando tú", body: "Marca siempre el número habitual de tu familiar para quedarte tranquilo en 10 segundos.", cta: "Hoja imprimible →" },
+          { badge: "🎁 PDF IMPRIMIBLE GRATIS", title: "HOJA DE NEVERA PARA TUS PADRES", body: "Comenta FAMILIA y te envío gratis la guía de 1 página lista para imprimir y poner en casa.", cta: "👇 COMENTA: FAMILIA", isCta: true }
+        ]
+      },
+      {
+        id: "04_acelerar_windows",
+        name: "#4 — Acelera Windows en 5 Min (LIMPIEZA)",
+        keyword: "LIMPIEZA",
+        url: "neurobitia.systeme.io/guia-limpieza-windows",
+        slides: [
+          { badge: "OPTIMIZACIÓN PC", title: "TU PC NO ES VIEJO: ACELÉRALO EN 5 MINUTOS", body: "Sin formatear y sin instalar programas raros que prometen milagros.", cta: "Ver los 5 pasos →", isCover: true },
+          { badge: "PASO 01", title: "Quita apps del arranque", body: "Administrador de tareas → Aplicaciones de arranque → deshabilita las de impacto \"Alto\" que no necesitas al encender.", cta: "Paso 2 →" },
+          { badge: "PASO 02", title: "Activa Sensor de almacenamiento", body: "Ajustes → Sistema → Almacenamiento: deja que Windows limpie archivos temporales automáticamente.", cta: "Paso 3 →" },
+          { badge: "PASO 03", title: "Pulsa \"Reiniciar\" una vez por semana", body: "\"Apagar\" en Windows guarda memoria en caché; \"Reiniciar\" limpia errores acumulados de verdad.", cta: "Paso 4 →" },
+          { badge: "PASO 04", title: "Limpia la carpeta Descargas", body: "Instaladores antiguos y archivos repetidos ocupan gigas invisibles que frenan tu disco.", cta: "Paso 5 →" },
+          { badge: "PASO 05", title: "Un solo antivirus es suficiente", body: "Tener dos antivirus a la vez ahoga el PC; Windows Defender actualizado ya te protege sin frenarlo.", cta: "PDF gratis →" },
+          { badge: "⚡ GUÍA GRATIS", title: "MANUAL DE LIMPIEZA WINDOWS EN PDF", body: "Comenta LIMPIEZA y te mando gratis la guía paso a paso para dejar tu ordenador como nuevo.", cta: "👇 COMENTA: LIMPIEZA", isCta: true }
+        ]
+      },
+      {
+        id: "05_movil_lleno",
+        name: "#5 — Móvil Lleno sin Borrar Fotos (MOVIL)",
+        keyword: "MOVIL",
+        url: "neurobitia.systeme.io/guia-optimizacion-android",
+        slides: [
+          { badge: "TRUCOS DE MÓVIL", title: "MÓVIL LLENO: RECUPERA GIGAS SIN BORRAR FOTOS", body: "4 sitios ocultos donde se acumula la basura real en tu teléfono.", cta: "Desliza →", isCover: true },
+          { badge: "SITIO 01", title: "Reenviados muchas veces", body: "WhatsApp → Ajustes → Almacenamiento → Administrar almacenamiento: borra cadenas de grupos sin tocar fotos.", cta: "Sitio 2 →" },
+          { badge: "SITIO 02", title: "Archivos de más de 5 MB", body: "En la misma pantalla de WhatsApp elimina vídeos largos repetidos que llevan años ocupando gigas.", cta: "Sitio 3 →" },
+          { badge: "SITIO 03", title: "Vacía la Papelera de Fotos", body: "Al borrar fotos quedan 30 días en la Papelera ocupando espacio hasta que la vacías manualmente.", cta: "Sitio 4 →" },
+          { badge: "SITIO 04", title: "Caché de redes y navegador", body: "Ajustes → Aplicaciones → Almacenamiento → Borrar caché en TikTok, Instagram y Chrome (no borra tus datos).", cta: "Resultado →" },
+          { badge: "RESULTADO", title: "Entre 3 y 10 GB libres en 5 minutos", body: "Tu móvil vuelve a ir fluido y tus recuerdos personales siguen intactos.", cta: "Guía gratis →" },
+          { badge: "📱 PDF GRATUITO", title: "GUÍA DE OPTIMIZACIÓN DE MÓVIL", body: "Comenta MOVIL y te envío gratis el paso a paso completo por mensaje.", cta: "👇 COMENTA: MOVIL", isCta: true }
+        ]
+      },
+      {
+        id: "06_respaldo_fotos",
+        name: "#6 — Regla 3-2-1 para tus Fotos (FOTOS)",
+        keyword: "FOTOS",
+        url: "neurobitia.systeme.io/guia-respaldo-fotos",
+        slides: [
+          { badge: "COPIAS DE SEGURIDAD", title: "POR QUÉ UN DISCO USB NO PROTEGE TUS FOTOS", body: "Aplica la regla 3-2-1 en casa para no perder 10 años de recuerdos.", cta: "Cómo funciona →", isCover: true },
+          { badge: "EL ERROR COMÚN", title: "El disco siempre enchufado", body: "Si entra un virus de secuestro de datos o hay una subida de tensión, el PC y el disco USB caen juntos.", cta: "Regla 3 →" },
+          { badge: "3 COPIAS", title: "Tres copias de lo importante", body: "Tus fotos y documentos en uso más dos copias de seguridad independientes.", cta: "Regla 2 →" },
+          { badge: "2 SOPORTES", title: "Dos dispositivos distintos", body: "Por ejemplo: tu ordenador y un disco duro externo desconectado (nunca dos carpetas en el mismo disco).", cta: "Regla 1 →" },
+          { badge: "1 FUERA DE CASA", title: "Una copia en otro lugar", body: "En una nube cifrada o un disco guardado en casa de un familiar (protege contra robo o incendio).", cta: "Hábito mensual →" },
+          { badge: "HÁBITO 5 MIN", title: "Conecta, copia y desconecta", body: "El día 1 de cada mes conecta tu disco 5 minutos, copia las fotos nuevas y guárdalo desconectado.", cta: "Guía gratis →" },
+          { badge: "📸 PDF GRATIS", title: "GUÍA DE RESPALDO DE FOTOS 3-2-1", body: "Comenta FOTOS y te envío gratis el paso a paso para blindar tus recuerdos de por vida.", cta: "👇 COMENTA: FOTOS", isCta: true }
+        ]
+      },
+      {
+        id: "07_blindaje_wifi",
+        name: "#7 — Blinda tu Wi-Fi en 10 Min (WIFI)",
+        keyword: "WIFI",
+        url: "neurobitia.systeme.io/guia-blindaje-wifi-router",
+        slides: [
+          { badge: "SEGURIDAD EN CASA", title: "5 PASOS PARA BLINDAR EL WI-FI DE TU CASA", body: "Cierra puertas a intrusos y mejora la estabilidad de tu conexión hoy.", cta: "Ver los 5 pasos →", isCover: true },
+          { badge: "PASO 01", title: "Cambia la clave de la pegatina", body: "La clave de fábrica es el punto más débil; pon una contraseña tuya de al menos 12 caracteres.", cta: "Paso 2 →" },
+          { badge: "PASO 02", title: "Cambia el nombre de la red", body: "Elimina la marca de tu operadora y modelo de router para no regalar pistas técnicas.", cta: "Paso 3 →" },
+          { badge: "PASO 03", title: "Desactiva el botón WPS", body: "Es una función antigua pensada para conectar rápido que facilita intrusiones.", cta: "Paso 4 →" },
+          { badge: "PASO 04", title: "Activa cifrado WPA2 o WPA3", body: "Asegúrate de no usar seguridad antigua WEP para que todo tu tráfico viaje cifrado.", cta: "Paso 5 →" },
+          { badge: "PASO 05", title: "Usa una red de Invitados", body: "Separa móviles de visitas y aparatos del hogar de tu ordenador y tus datos bancarios.", cta: "Guía gratis →" },
+          { badge: "📶 PDF GRATIS", title: "GUÍA DE BLINDAJE WI-FI Y ROUTER", body: "Comenta WIFI y te envío gratis el PDF paso a paso en español claro.", cta: "👇 COMENTA: WIFI", isCta: true }
+        ]
+      },
+      {
+        id: "08_4_estafas_activas",
+        name: "#8 — 4 Estafas Activas Hoy (SEGURIDAD)",
+        keyword: "SEGURIDAD",
+        url: "neurobitia.systeme.io/seguridad-2026",
+        slides: [
+          { badge: "AVISO URGENTE", title: "4 ESTAFAS ACTIVAS QUE CIRCULAN HOY", body: "Si reconoces estas 4 trampas, ya estás por delante del 90 % de usuarios.", cta: "Conócelas →", isCover: true },
+          { badge: "ESTAFA 01", title: "Llamada perdida (Wangiri)", body: "Suena una sola vez desde un prefijo extraño para que devuelvas la llamada a una línea cara.", cta: "Estafa 2 →" },
+          { badge: "ESTAFA 02", title: "SMS del paquete retenido", body: "\"Correos/DHL: paga 1,99 € para entregar tu envío\". Su objetivo es clonar tu tarjeta bancaria.", cta: "Estafa 3 →" },
+          { badge: "ESTAFA 03", title: "\"Hola mamá, es mi número nuevo\"", body: "Fingen haber roto el teléfono y piden una transferencia urgente antes de que puedas comprobar.", cta: "Estafa 4 →" },
+          { badge: "ESTAFA 04", title: "Falso aviso de virus con pitido", body: "Pantalla roja diciendo \"Llama a soporte de Microsoft\". Solo es una web falsa: cierra el navegador.", cta: "Defensa →" },
+          { badge: "ESCUDO MENTAL", title: "Nadie serio te mete prisa por SMS", body: "Ante enlaces urgentes de bancos o paquetería: borra el mensaje y entra siempre tú por la app oficial.", cta: "Guía gratis →" },
+          { badge: "🛡️ GUÍA GRATIS", title: "GUÍA SEGURIDAD DIGITAL 2026", body: "Comenta SEGURIDAD y te envío gratis el PDF completo para compartir en casa.", cta: "👇 COMENTA: SEGURIDAD", isCta: true }
+        ]
+      },
+      {
+        id: "09_checklist_mensual",
+        name: "#9 — Checklist Mensual 10 Min PC (TRUCOS)",
+        keyword: "TRUCOS",
+        url: "neurobitia.systeme.io/guia_50_trucos_windows",
+        slides: [
+          { badge: "MANTENIMIENTO FÁCIL", title: "CHECKLIST MENSUAL DE 10 MIN PARA TU PC", body: "Guárdalo y hazlo el día 1 de cada mes para que tu ordenador dure años.", cta: "Empezar →", isCover: true },
+          { badge: "MINUTO 1–2", title: "Actualiza Windows y navegador", body: "Las actualizaciones no son molestia: cierran agujeros reales por donde entran virus.", cta: "Minuto 3–4 →" },
+          { badge: "MINUTO 3–4", title: "Vacía Papelera y Descargas", body: "Elimina instaladores viejos y documentos duplicados que se acumulan sin darte cuenta.", cta: "Minuto 5–6 →" },
+          { badge: "MINUTO 5–6", title: "Actualiza tu copia de fotos", body: "Pasa las fotos del mes a tu disco externo desconectado o nube cifrada.", cta: "Minuto 7–8 →" },
+          { badge: "MINUTO 7–8", title: "Revisa extensiones de Chrome/Edge", body: "Borra cualquier extensión que no recuerdes haber instalado tú mismo.", cta: "Minuto 9–10 →" },
+          { badge: "MINUTO 9–10", title: "Análisis rápido y Reinicio", body: "Ejecuta un análisis rápido de Windows Defender y pulsa Reiniciar.", cta: "50 trucos gratis →" },
+          { badge: "⌨️ PDF GRATIS", title: "50 TRUCOS DE WINDOWS SIN TECNICISMOS", body: "Comenta TRUCOS y te mando gratis la guía completa por mensaje ahora mismo.", cta: "👇 COMENTA: TRUCOS", isCta: true }
+        ]
+      },
+      {
+        id: "10_blindaje_total_venta",
+        name: "#10 — Técnico 50€/h vs Blindaje 29€ (BLINDAJE)",
+        keyword: "BLINDAJE",
+        url: "ko-fi.com/s/b5a3e3500c",
+        slides: [
+          { badge: "BLINDAJE TOTAL DIGITAL", title: "TÉCNICO (50 €/HORA) VS BLINDAJE TOTAL (29 €)", body: "Deja tu PC, móvil y familia protegidos en una sola tarde sin tecnicismos.", cta: "Ver qué incluye →", isCover: true },
+          { badge: "EL PROBLEMA", title: "Trucos sueltos sin un orden", body: "Guardar 40 vídeos sirve de poco si no tienes un plan claro para proteger tus datos de principio a fin.", cta: "La solución →" },
+          { badge: "QUÉ INCLUYE", title: "Guía de 58 páginas + 7 documentos", body: "Todo el método de NeuroBitIA explicado paso a paso en español claro para la Generación Disquete.", cta: "Lo que resuelves →" },
+          { badge: "RESULTADO REAL", title: "PC rápido + Respaldo + Antiestafas", body: "Optimización PC/móvil, método de respaldo 3-2-1-1-0, lista negra de estafas y checklist mensual.", cta: "2 Bonos gratis →" },
+          { badge: "🎁 2 BONOS INCLUIDOS", title: "Plan de Rescate + Checklist Familiar", body: "Qué hacer paso a paso si te hackean + hoja imprimible pensada para padres y mayores.", cta: "Garantía →" },
+          { badge: "CERO RIESGO", title: "29 € pago único · Garantía 7 días", body: "Sin suscripciones mensuales, descarga inmediata y soporte directo por correo con Leonardo.", cta: "Acceder ahora →" },
+          { badge: "🛡️ PACK COMPLETO · 29 €", title: "BLINDA TU PC Y FAMILIA HOY MISMO", body: "Comenta BLINDAJE y te envío el enlace directo por privado (o entra al enlace de mi perfil).", cta: "👇 COMENTA: BLINDAJE", isCta: true }
+        ]
+      }
+    ];
+
+    let currentCarouselIdx = 0;
+    let currentSlideIdx = 0;
+
+    const carouselSelect = document.getElementById("carouselSelect");
+    const formatSelect = document.getElementById("formatSelect");
+    const handleInput = document.getElementById("handleInput");
+    const slidePills = document.getElementById("slidePills");
+    const badgeInput = document.getElementById("badgeInput");
+    const titleInput = document.getElementById("titleInput");
+    const bodyInput = document.getElementById("bodyInput");
+    const footerCtaInput = document.getElementById("footerCtaInput");
+    const metaBar = document.getElementById("metaBar");
+    const canvas = document.getElementById("slideCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function init() {
+      CAROUSELS.forEach((c, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = c.name;
+        carouselSelect.appendChild(opt);
+      });
+      loadCarousel(0);
+    }
+
+    function loadCarousel(idx) {
+      currentCarouselIdx = idx;
+      currentSlideIdx = 0;
+      const c = CAROUSELS[idx];
+      metaBar.innerHTML = `<strong>ReplyRush Keyword:</strong> ${c.keyword} &nbsp;·&nbsp; <strong>URL destino:</strong> ${c.url}`;
+      renderPills();
+      loadSlide(0);
+    }
+
+    function renderPills() {
+      const slides = CAROUSELS[currentCarouselIdx].slides;
+      slidePills.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (idx === currentSlideIdx ? " active" : "");
+        btn.textContent = idx === 0 ? "01 Portada" : idx === slides.length - 1 ? `0${idx + 1} CTA` : `0${idx + 1}`;
+        btn.onclick = () => loadSlide(idx);
+        slidePills.appendChild(btn);
+      });
+    }
+
+    function loadSlide(idx) {
+      currentSlideIdx = idx;
+      const s = CAROUSELS[currentCarouselIdx].slides[idx];
+      badgeInput.value = s.badge;
+      titleInput.value = s.title;
+      bodyInput.value = s.body;
+      footerCtaInput.value = s.cta;
+      renderPills();
+      drawSlide();
+    }
+
+    function syncEdits() {
+      const s = CAROUSELS[currentCarouselIdx].slides[currentSlideIdx];
+      s.badge = badgeInput.value;
+      s.title = titleInput.value;
+      s.body = bodyInput.value;
+      s.cta = footerCtaInput.value;
+      drawSlide();
+    }
+
+    function wrapText(context, text, maxWidth) {
+      const paragraphs = String(text || "").split("\n");
+      const lines = [];
+      paragraphs.forEach(p => {
+        const words = p.split(" ");
+        let current = "";
+        words.forEach(w => {
+          const test = current ? current + " " + w : w;
+          if (context.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = w;
+          } else {
+            current = test;
+          }
+        });
+        if (current) lines.push(current);
+      });
+      return lines;
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function drawSlide(slideIndexOverride = null) {
+      const idx = slideIndexOverride !== null ? slideIndexOverride : currentSlideIdx;
+      const slides = CAROUSELS[currentCarouselIdx].slides;
+      const s = slides[idx];
+
+      const [W, H] = formatSelect.value.split("x").map(Number);
+      canvas.width = W;
+      canvas.height = H;
+      const isTall = H > 1500;
+
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, W, H);
+
+      const g1 = ctx.createRadialGradient(W * 0.15, H * 0.12, 10, W * 0.15, H * 0.12, W * 0.65);
+      g1.addColorStop(0, s.isCta ? "rgba(255, 42, 133, 0.25)" : "rgba(0, 240, 255, 0.2)");
+      g1.addColorStop(1, "rgba(7, 11, 20, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W * 0.88, H * 0.85, 10, W * 0.88, H * 0.85, W * 0.65);
+      g2.addColorStop(0, "rgba(255, 42, 133, 0.18)");
+      g2.addColorStop(1, "rgba(7, 11, 20, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      const pad = 64;
+      const topSafe = isTall ? 170 : 74;
+      const botSafe = isTall ? 210 : 74;
+      const cardX = pad;
+      const cardY = topSafe;
+      const cardW = W - pad * 2;
+      const cardH = H - topSafe - botSafe;
+
+      drawRoundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fillStyle = "rgba(15, 22, 41, 0.9)";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = s.isCta ? "rgba(255, 42, 133, 0.7)" : "rgba(0, 240, 255, 0.45)";
+      ctx.stroke();
+
+      const innerPad = 68;
+      const contentX = cardX + innerPad;
+      const contentW = cardW - innerPad * 2;
+
+      drawRoundRect(ctx, contentX, cardY + 56, 62, 62, 16);
+      const logoGrad = ctx.createLinearGradient(contentX, cardY + 56, contentX + 62, cardY + 118);
+      logoGrad.addColorStop(0, "#00f0ff");
+      logoGrad.addColorStop(1, "#ff2a85");
+      ctx.fillStyle = logoGrad;
+      ctx.fill();
+
+      ctx.fillStyle = "#070b14";
+      ctx.font = "900 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NB", contentX + 31, cardY + 97);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f3f6ff";
+      ctx.font = "800 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText("NeuroBitIA", contentX + 80, cardY + 98);
+
+      const counterTxt = `0${idx + 1} / 0${slides.length}`;
+      ctx.font = "800 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      const cw = ctx.measureText(counterTxt).width + 38;
+      drawRoundRect(ctx, cardX + cardW - innerPad - cw, cardY + 62, cw, 50, 25);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.fill();
+      ctx.fillStyle = "#00f0ff";
+      ctx.textAlign = "center";
+      ctx.fillText(counterTxt, cardX + cardW - innerPad - cw / 2, cardY + 96);
+
+      let cursorY = cardY + (isTall ? 260 : 210);
+      ctx.textAlign = "left";
+      ctx.font = "800 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      const badgeTxt = (s.badge || "").toUpperCase();
+      const bw = ctx.measureText(badgeTxt).width + 44;
+      drawRoundRect(ctx, contentX, cursorY, bw, 54, 27);
+      ctx.fillStyle = s.isCta ? "rgba(255, 42, 133, 0.22)" : "rgba(0, 240, 255, 0.16)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = s.isCta ? "#ff2a85" : "#00f0ff";
+      ctx.stroke();
+      ctx.fillStyle = s.isCta ? "#ff77b1" : "#00f0ff";
+      ctx.fillText(badgeTxt, contentX + 22, cursorY + 36);
+
+      cursorY += 120;
+      const titleSize = s.isCover ? 74 : 64;
+      ctx.font = `900 ${titleSize}px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      const titleLines = wrapText(ctx, s.title, contentW);
+      titleLines.forEach((line, i) => {
+        ctx.fillStyle = (s.isCover && i === 0) ? "#00f0ff" : "#ffffff";
+        ctx.fillText(line, contentX, cursorY);
+        cursorY += titleSize * 1.18;
+      });
+
+      cursorY += 18;
+      const barGrad = ctx.createLinearGradient(contentX, cursorY, contentX + 180, cursorY);
+      barGrad.addColorStop(0, "#00f0ff");
+      barGrad.addColorStop(1, "#ff2a85");
+      ctx.fillStyle = barGrad;
+      drawRoundRect(ctx, contentX, cursorY, 180, 8, 4);
+      ctx.fill();
+
+      cursorY += 72;
+      const bodySize = 40;
+      ctx.font = `500 ${bodySize}px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`;
+      ctx.fillStyle = "#c8d6ee";
+      const bodyLines = wrapText(ctx, s.body, contentW);
+      bodyLines.forEach(line => {
+        ctx.fillText(line, contentX, cursorY);
+        cursorY += bodySize * 1.38;
+      });
+
+      const ctaH = 92;
+      const ctaY = cardY + cardH - 170;
+      drawRoundRect(ctx, contentX, ctaY, contentW, ctaH, 20);
+      if (s.isCta) {
+        const btnGrad = ctx.createLinearGradient(contentX, ctaY, contentX + contentW, ctaY);
+        btnGrad.addColorStop(0, "#ff2a85");
+        btnGrad.addColorStop(1, "#ff5c5c");
+        ctx.fillStyle = btnGrad;
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+      } else {
+        ctx.fillStyle = "rgba(0, 240, 255, 0.12)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(0, 240, 255, 0.45)";
+        ctx.stroke();
+        ctx.fillStyle = "#00f0ff";
+      }
+      ctx.font = "800 34px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(s.cta || "", contentX + contentW / 2, ctaY + 58);
+
+      ctx.fillStyle = "#7f93b5";
+      ctx.font = "600 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(handleInput.value || "@neurobitia", contentX + contentW / 2, cardY + cardH - 36);
+    }
+
+    function downloadCanvas(filename) {
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    carouselSelect.onchange = () => loadCarousel(Number(carouselSelect.value));
+    formatSelect.onchange = () => drawSlide();
+    handleInput.oninput = () => drawSlide();
+    badgeInput.oninput = syncEdits;
+    titleInput.oninput = syncEdits;
+    bodyInput.oninput = syncEdits;
+    footerCtaInput.oninput = syncEdits;
+
+    document.getElementById("downloadOneBtn").onclick = () => {
+      const c = CAROUSELS[currentCarouselIdx];
+      drawSlide(currentSlideIdx);
+      downloadCanvas(`${c.id}_slide_0${currentSlideIdx + 1}.png`);
+    };
+
+    document.getElementById("downloadAllBtn").onclick = async () => {
+      const c = CAROUSELS[currentCarouselIdx];
+      for (let i = 0; i < c.slides.length; i++) {
+        drawSlide(i);
+        downloadCanvas(`${c.id}_slide_0${i + 1}.png`);
+        await new Promise(r => setTimeout(r, 320));
+      }
+      drawSlide(currentSlideIdx);
+    };
+
+    init();
+  </script>
+</body>
+</html>
