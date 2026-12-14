@@ -31,8 +31,12 @@
       padding: 18px 14px 48px;
     }
 
-    .container { max-width: 520px; margin: 0 auto; }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
 
+    /* Compact Header — Keeps Form Above the Fold on Mobile & Desktop */
     .brand {
       display: flex;
       align-items: center;
@@ -54,10 +58,23 @@
       box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
     }
 
-    .brand-text { text-align: left; }
-    .brand-name { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 0.78rem; color: var(--cyan); font-weight: 600; }
+    .brand-text {
+      text-align: left;
+    }
 
+    .brand-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Hero Opt-in Card */
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -77,26 +94,65 @@
       margin-bottom: 8px;
     }
 
-    h1 { font-size: 1.48rem; line-height: 1.22; font-weight: 800; margin-bottom: 10px; }
-    h1 span { color: var(--cyan); }
-    .lead-copy { font-size: 0.93rem; color: var(--muted); margin-bottom: 14px; }
+    h1 {
+      font-size: 1.48rem;
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
 
-    .bullets { list-style: none; margin-bottom: 16px; display: grid; gap: 7px; font-size: 0.9rem; }
-    .bullets li { display: flex; align-items: flex-start; gap: 8px; }
-    .check { color: var(--cyan); font-weight: 800; flex-shrink: 0; }
+    h1 span {
+      color: var(--cyan);
+    }
 
-    .optin-form { display: grid; gap: 10px; }
+    .lead-copy {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .bullets {
+      list-style: none;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+
+    .bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check {
+      color: var(--cyan);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .optin-form {
+      display: grid;
+      gap: 10px;
+    }
+
     .input-field {
       width: 100%;
-      padding: 14px;
+      padding: 14px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(7, 11, 20, 0.85);
       color: var(--text);
       font-size: 1rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input-field:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.18); }
+
+    .input-field:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.18);
+    }
 
     .btn-primary {
       width: 100%;
@@ -109,16 +165,39 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 240, 255, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
-    .privacy-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 2px; }
-    .status-msg { font-size: 0.85rem; text-align: center; min-height: 18px; color: var(--cyan); }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
 
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .privacy-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 18px;
+      color: var(--cyan);
+    }
+
+    /* Flagship Offer Card */
     .offer-card {
       background: linear-gradient(160deg, rgba(255, 42, 133, 0.14), rgba(15, 22, 41, 0.96));
       border: 1px solid rgba(255, 42, 133, 0.42);
     }
+
     .offer-badge {
       display: inline-block;
       background: rgba(255, 42, 133, 0.18);
@@ -130,7 +209,13 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
-    .offer-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+
+    .offer-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
     .btn-offer {
       display: block;
       width: 100%;
@@ -144,8 +229,101 @@
       font-size: 0.98rem;
       margin-top: 12px;
       box-shadow: 0 8px 24px rgba(255, 42, 133, 0.3);
+      transition: transform 0.15s ease;
     }
 
+    .btn-offer:hover {
+      transform: translateY(-1px);
+    }
+
+    .christmas-bonus {
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px dashed rgba(0, 240, 255, 0.42);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 10px 0 4px;
+      font-size: 0.87rem;
+    }
+
+    .christmas-bonus-title {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .christmas-bonus ul {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      color: var(--text);
+    }
+
+    .christmas-bonus li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    /* Bridge Product Card (9 EUR) */
+    .bridge-card {
+      background: linear-gradient(160deg, rgba(0, 240, 255, 0.11), rgba(15, 22, 41, 0.96));
+      border: 1px solid rgba(0, 240, 255, 0.38);
+    }
+
+    .bridge-badge {
+      display: inline-block;
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .btn-bridge {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      color: #06101d;
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-top: 12px;
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-bridge:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .link-item--featured {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), var(--card));
+    }
+
+    .link-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      vertical-align: middle;
+    }
+
+    /* Quick Links */
     .section-title {
       font-size: 0.82rem;
       text-transform: uppercase;
@@ -154,7 +332,12 @@
       margin: 18px 0 10px;
       text-align: center;
     }
-    .links-grid { display: grid; gap: 9px; }
+
+    .links-grid {
+      display: grid;
+      gap: 9px;
+    }
+
     .link-item {
       display: flex;
       align-items: center;
@@ -167,11 +350,28 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.93rem;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .link-item:hover { border-color: var(--cyan); }
-    .arrow { color: var(--cyan); font-weight: 800; }
 
-    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .link-item:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .arrow {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    /* Social Row */
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
     .social-pill {
       padding: 8px 13px;
       border-radius: 999px;
@@ -182,12 +382,23 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-    .social-pill:hover { color: var(--text); border-color: var(--cyan); }
-    footer { text-align: center; margin-top: 24px; font-size: 0.76rem; color: var(--muted); }
+
+    .social-pill:hover {
+      color: var(--text);
+      border-color: var(--cyan);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <main class="container">
+    <!-- Brand -->
     <header class="brand">
       <img
         src="https://d1yei2z3i6k35z.cloudfront.net/10349418/6ae4595913dda7.07252572_NeuroBitIA-Logo.png"
@@ -200,6 +411,7 @@
       </div>
     </header>
 
+    <!-- Above-the-fold Lead Magnet Opt-In -->
     <section class="card" aria-label="Descarga gratuita">
       <div class="eyebrow">📥 Descarga instantánea en PDF · 100 % gratis</div>
       <h1>Llévate los <span>50 Trucos de Windows</span> + 12 Guías Antiestafas</h1>
@@ -233,19 +445,44 @@
       </form>
     </section>
 
+    <!-- Flagship Paid Offer -->
     <section class="card offer-card" aria-label="Blindaje Total Digital">
-      <div class="offer-badge">🛡️ PACK COMPLETO · PAGO ÚNICO</div>
+      <div class="offer-badge">🎄 OFERTA ESPECIAL NAVIDAD · HASTA EL 6 DE ENERO</div>
       <h2 class="offer-title">Blindaje Total Digital — 29 €</h2>
-      <p class="lead-copy" style="margin-bottom: 10px;">
-        El método completo de 58 páginas + 7 documentos + 2 bonos (Plan de Rescate y Checklist Familiar) para proteger tu PC, móvil y familia en una sola tarde. Garantía de 7 días.
+      <p class="lead-copy" style="margin-bottom: 8px;">
+        El método completo de 58 páginas + 7 documentos + 2 bonos (Plan de Rescate y Checklist Familiar) para proteger tu PC, móvil y familia en una sola tarde. Pago único · Garantía de 7 días.
       </p>
+      <div class="christmas-bonus">
+        <div class="christmas-bonus-title">🎁 AHORA INCLUYE DE REGALO (+38 € extra por los mismos 29 €):</div>
+        <ul>
+          <li><span class="check">✓</span><span><strong>Radar Limpiador y Escudo PC</strong> (100 % offline para Windows)</span></li>
+          <li><span class="check">✓</span><span><strong>Pack 50 Prompts de IA Práctica</strong> para autónomos y familias</span></li>
+        </ul>
+      </div>
       <a href="https://ko-fi.com/s/b5a3e3500c" target="_blank" rel="noopener noreferrer" class="btn-offer">
-        🛡️ VER BLINDAJE TOTAL DIGITAL (29 €) →
+        🛡️ VER OFERTA NAVIDAD BLINDAJE TOTAL (29 €) →
       </a>
     </section>
 
+    <!-- Bridge Product Offer (9 EUR) -->
+    <section class="card bridge-card" aria-label="Pack 50 Prompts de IA Práctica">
+      <div class="bridge-badge">🤖 NUEVO PACK PRÁCTICO · PAGO ÚNICO</div>
+      <h2 class="offer-title">Pack 50 Prompts de IA Práctica para Autónomos y Familias — 9 €</h2>
+      <p class="lead-copy" style="margin-bottom: 10px;">
+        <strong>50 plantillas listas para copiar y pegar</strong> y ahorrar horas desde hoy mismo, sin tecnicismos: revisa contratos PDF, redacta correos profesionales, resuelve hojas de Excel, protege tu privacidad en ChatGPT y detecta estafas al instante.
+      </p>
+      <a href="https://ko-fi.com/s/69d4e06dc0" target="_blank" rel="noopener noreferrer" class="btn-bridge">
+        🤖 VER PACK 50 PROMPTS DE IA (9 €) →
+      </a>
+    </section>
+
+    <!-- Direct Guide Links -->
     <h3 class="section-title">Accesos directos a guías populares</h3>
     <nav class="links-grid" aria-label="Guías gratuitas">
+      <a class="link-item link-item--featured" href="./guias/Guia_IA_Practica_0EUR_NeuroBitIA.pdf" target="_blank" rel="noopener">
+        <span>🤖 Guía: IA Práctica a 0 € <span class="link-badge">GRATIS · PDF</span></span>
+        <span class="arrow">↓</span>
+      </a>
       <a class="link-item" href="https://neurobitia.systeme.io/guia_50_trucos_windows">
         <span>⌨️ Guía: 50 Trucos Ocultos de Windows</span>
         <span class="arrow">→</span>
@@ -264,6 +501,7 @@
       </a>
     </nav>
 
+    <!-- Social Links -->
     <div class="socials">
       <a class="social-pill" href="https://www.facebook.com/NeuroBitIA" target="_blank" rel="noopener">Facebook</a>
       <a class="social-pill" href="https://www.tiktok.com/@neurobitia" target="_blank" rel="noopener">TikTok</a>
@@ -277,6 +515,11 @@
   </main>
 
   <script>
+    /**
+     * CONFIGURACIÓN (0 €):
+     * 1. Publica tu Google Apps Script (Code.gs) como "Aplicación web" (acceso: Cualquier persona).
+     * 2. Pega la URL generada aquí debajo entre comillas:
+     */
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw1NH44vnfu6wsVOLWh3C5E94JXBsgaprYGZ9Xs7EAT5mO2zEKHev4qczIlP93tEktCWQ/exec";
     const THANK_YOU_URL = "./gracias.html";
 
@@ -305,9 +548,12 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, nombre: "", origen })
           });
-        } catch (_) {}
+        } catch (_) {
+          // Incluso si hay timeout de red, nunca bloqueamos el acceso del usuario a su descarga
+        }
         window.location.href = THANK_YOU_URL;
       } else {
+        // Fallback seguro mientras no se pega WEBHOOK_URL: redirige a la landing optimizada de Systeme.io para NO perder el correo
         window.location.href = "https://neurobitia.systeme.io/guia_50_trucos_windows";
       }
     });
