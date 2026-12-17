@@ -2,11 +2,590 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Blindaje Total Digital — NeuroBitIA</title>
-  <meta http-equiv="refresh" content="0; url=https://ko-fi.com/s/b5a3e3500c" />
-  <script>window.location.replace("https://ko-fi.com/s/b5a3e3500c");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blindaje Total Digital v2.0 — NeuroBitIA (29 € Individual · 39 € Familiar)</title>
+  <meta name="description" content="Deja tu PC, móvil, fotos y familia protegidos sin tecnicismos. Incluye 9 PDFs en letra grande + Radar Limpiador PC + 50 Prompts de IA. Pago único y garantía de 7 días." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f1629;
+      --panel-2: #131d36;
+      --border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --magenta: #ff2e93;
+      --amber: #facc15;
+      --green: #22c55e;
+      --text: #f3f6ff;
+      --muted: #a6b3cc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(255, 46, 147, 0.11), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      padding: 18px 14px 64px;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .trust-strip {
+      font-size: 0.8rem;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(165deg, rgba(0, 229, 255, 0.08), rgba(15, 22, 41, 0.98) 55%, rgba(255, 46, 147, 0.08));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 46, 147, 0.16);
+      color: #ff85bd;
+      border: 1px solid rgba(255, 46, 147, 0.42);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    h1 span { color: var(--cyan); }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    .author-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .author-bar img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 800; font-size: 0.95rem; }
+    .author-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 900;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 0.98rem;
+      text-align: center;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--magenta), #ff5c5c);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 46, 147, 0.32);
+    }
+
+    .btn-amber {
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #070b14;
+      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+      border: 1.5px solid rgba(0, 229, 255, 0.5);
+    }
+
+    .section-h2 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    /* Real Previews Grid */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+
+    .preview-item {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      object-position: top;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #060a14;
+    }
+
+    .preview-cap {
+      padding: 12px 14px;
+    }
+
+    .preview-cap strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .preview-cap p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .demo-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px dashed rgba(0, 229, 255, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Pricing Comparison */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    .plan {
+      background: var(--panel-2);
+      border: 1.5px solid rgba(255, 46, 147, 0.45);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan.featured {
+      border-color: rgba(250, 204, 21, 0.65);
+      background: linear-gradient(165deg, rgba(250, 204, 21, 0.11), var(--panel-2) 55%);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .plan-badge.pink {
+      background: rgba(255, 46, 147, 0.16);
+      color: #ff85bd;
+      border: 1px solid rgba(255, 46, 147, 0.42);
+    }
+
+    .plan-badge.gold {
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+    }
+
+    .plan h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 6px; }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 10px 0 6px;
+    }
+
+    .price-big { font-size: 2.2rem; font-weight: 900; color: var(--cyan); }
+    .plan.featured .price-big { color: var(--amber); }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 1rem; font-weight: 700; }
+
+    .price-meta { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+
+    .plan ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .plan li { display: flex; gap: 8px; align-items: flex-start; }
+
+    .full-btn { width: 100%; display: block; }
+
+    /* Step-by-step Ko-fi reassurance */
+    .kofi-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .kofi-steps { grid-template-columns: 1fr; }
+    }
+
+    .step-box {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #060a14;
+      font-weight: 900;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 9px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .guarantee-box {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(160deg, rgba(34, 197, 94, 0.1), var(--panel));
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 26px;
+      line-height: 1.7;
+    }
+
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
 </head>
-<body style="background:#070b14;color:#f3f6ff;font-family:sans-serif;text-align:center;padding:40px;">
-  Abriendo Pack Blindaje Total Digital...
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="back-link" href="../">← Volver a NeuroBitIA (Guías Gratis)</a>
+      <span class="trust-strip">🔒 Pago único · Garantía 7 días · Soporte humano directo</span>
+    </div>
+
+    <!-- HERO -->
+    <section class="card hero">
+      <div class="eyebrow">🎄 OFERTA ESPECIAL NAVIDAD · RADAR PC + 50 PROMPTS INCLUIDOS</div>
+      <h1>Deja tu PC, tu móvil y tu familia <span>blindados contra estafas y lentitud</span> sin tecnicismos</h1>
+      <p class="hero-sub">
+        El método completo de NeuroBitIA ordenado en <strong>9 PDFs con letra grande</strong>, aplicable en <strong>15 minutos hoy + 2 tardes tranquilas</strong>. Sin suscripciones, sin programas raros y con soporte directo conmigo por correo.
+      </p>
+
+      <div class="author-bar">
+        <img src="../assets/avatar_leonardo.jpg" alt="Leonardo Otaiza — Fundador de NeuroBitIA" />
+        <div>
+          <div class="author-name">Leonardo Otaiza · Creador de NeuroBitIA</div>
+          <div class="author-meta">+84.000 personas en comunidad · Tecnología clara para la Generación Disquete y autónomos</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#planes">🛡️ VER OPCIONES (29 € / 39 €) ↓</a>
+        <a class="btn btn-outline" href="../radar-demo/">👁️ PROBAR DEMO DEL RADAR PC GRATIS</a>
+      </div>
+    </section>
+
+    <!-- REAL VISUAL PREVIEWS -->
+    <section class="card">
+      <h2 class="section-h2">Mira por dentro qué recibes antes de pagar</h2>
+      <p class="section-sub">
+        Capturas reales de los archivos que descargarás al instante tras tu compra (sin trucos ni relleno):
+      </p>
+
+      <div class="preview-grid">
+        <article class="preview-item">
+          <img src="../assets/preview_radar_pc.png" alt="Captura real del Radar Limpiador y Escudo PC de NeuroBitIA" loading="lazy" />
+          <div class="preview-cap">
+            <strong>1. Radar Limpiador &amp; Escudo PC (Windows, 100 % offline)</strong>
+            <p>Mapa visual de espacio en disco, estado de tus 4 escudos de Windows, detector local de mensajes sospechosos y buscador de 50 prompts en 1 clic.</p>
+          </div>
+        </article>
+
+        <article class="preview-item">
+          <img src="../assets/preview_victoria_rapida.png" alt="Captura real de la guía Empieza Aquí en 15 minutos" loading="lazy" />
+          <div class="preview-cap">
+            <strong>2. Manual Completo v2.0 + Guía «Empieza Aquí» (9 PDFs)</strong>
+            <p>Letra grande, rutas exactas para Windows, Mac, Android y iPhone, y tabla semáforo «Sí borrar / No tocar» para no romper nada.</p>
+          </div>
+        </article>
+
+        <article class="preview-item">
+          <img src="../assets/preview_hoja_nevera.png" alt="Captura real de la Hoja de Emergencia para la Nevera" loading="lazy" />
+          <div class="preview-cap">
+            <strong>3. Hoja de Nevera Anti-Estafas + Panel Anual (Imprimibles)</strong>
+            <p>Palabra Secreta Familiar contra estafas de voz/WhatsApp, teléfonos SOS bancarios y rutina de 10 minutos al mes en 1 sola hoja.</p>
+          </div>
+        </article>
+
+        <article class="preview-item">
+          <img src="../assets/preview_tarjeta_regalo.png" alt="Captura real de la Tarjeta Regalo Digital Personalizable" loading="lazy" />
+          <div class="preview-cap">
+            <strong>4. Tarjeta Regalo Personalizable (en Edición Familiar 39 €)</strong>
+            <p>Lista para escribir el nombre de tu pareja, padres o familiar, imprimirla o enviarla por WhatsApp en Nochebuena/Reyes.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="demo-box">
+        <div>
+          <strong style="color:var(--cyan);">¿Quieres tocar el Radar PC ahora mismo desde tu navegador?</strong>
+          <div style="font-size:0.86rem;color:var(--muted);">Hemos abierto una versión interactiva con datos de ejemplo para que veas exactamente cómo funciona.</div>
+        </div>
+        <a class="btn btn-outline" href="../radar-demo/">Abrir Demo Interactiva →</a>
+      </div>
+    </section>
+
+    <!-- PRICING COMPARISON (2 CLEAR OPTIONS) -->
+    <section class="card" id="planes">
+      <h2 class="section-h2">Elige tu edición (Pago único · Sin suscripciones)</h2>
+      <p class="section-sub">
+        Ambas opciones incluyen los <strong>9 PDFs de Blindaje Total Digital v2.0</strong> + los <strong>2 extras de Navidad incluidos</strong> (Radar Limpiador PC valorado en 29 € + Pack 50 Prompts de IA valorado en 9 €).
+      </p>
+
+      <div class="pricing-grid">
+        <!-- INDIVIDUAL 29 EUR -->
+        <div class="plan">
+          <div>
+            <span class="plan-badge pink">🎄 OFERTA NAVIDAD · HASTA EL 6 DE ENERO</span>
+            <h3>Edición Individual (1 Persona)</h3>
+            <div class="price-line">
+              <span class="price-big">29 €</span>
+              <span class="price-old">67 €</span>
+            </div>
+            <div class="price-meta">Pago único · Impuestos incluidos · Descarga inmediata</div>
+            <ul>
+              <li><span>✅</span><span><strong>9 PDFs completos v2.0</strong> (Manual + Empieza Aquí 15 min + Optimización PC/móvil + Copias de fotos + Lista negra + Plan de Rescate)</span></li>
+              <li><span>✅</span><span><strong>2 Bonos imprimibles:</strong> Hoja de Nevera Anti-Estafas + Panel Anual de 12 meses</span></li>
+              <li><span>🎁</span><span><strong>EXTRA 1 INCLUIDO:</strong> Radar Limpiador &amp; Escudo PC (Windows, sin internet)</span></li>
+              <li><span>🎁</span><span><strong>EXTRA 2 INCLUIDO:</strong> Pack 50 Prompts de IA Práctica (PDF de 9 € incluido)</span></li>
+              <li><span>✅</span><span><strong>Soporte directo por email</strong> con Leonardo + Garantía 7 días</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-primary full-btn" href="https://ko-fi.com/s/b5a3e3500c" target="_blank" rel="noopener noreferrer">
+            🛡️ CONSEGUIR EDICIÓN INDIVIDUAL (29 €) →
+          </a>
+        </div>
+
+        <!-- FAMILIAR 39 EUR -->
+        <div class="plan featured">
+          <div>
+            <span class="plan-badge gold">🎁 REGALO NAVIDAD · SOLO HASTA EL 24 DIC</span>
+            <h3>Edición Familiar (2 Personas / 2 Hogares)</h3>
+            <div class="price-line">
+              <span class="price-big">39 €</span>
+              <span class="price-old">58 €</span>
+            </div>
+            <div class="price-meta"><strong>2.ª licencia por solo +10 €</strong> (19,50 € por persona · Ahorras 19 €)</div>
+            <ul>
+              <li><span>✅</span><span><strong>2 accesos completos</strong> (uno para ti + otro para tu pareja, padres o un familiar)</span></li>
+              <li><span>✅</span><span><strong>Todo por duplicado:</strong> 9 PDFs v2.0 + Radar Limpiador PC + 50 Prompts de IA</span></li>
+              <li><span>🎄</span><span><strong>Tarjeta Regalo Personalizable</strong> (PDF imprimible + versión editable para enviar por WhatsApp)</span></li>
+              <li><span>✅</span><span><strong>Activación sencilla sin cuentas complejas:</strong> reenvías el archivo o me escribes y se lo entrego yo mismo</span></li>
+              <li><span>✅</span><span><strong>Soporte humano directo</strong> para los 2 hogares + Garantía 7 días</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-amber full-btn" href="https://ko-fi.com/s/ff3ce9595c" target="_blank" rel="noopener noreferrer">
+            🎁 CONSEGUIR EDICIÓN FAMILIAR 2 PERSONAS (39 €) →
+          </a>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin-top:16px;">
+        ¿Solo necesitas las 50 plantillas de IA para trabajar más rápido con ChatGPT/Gemini? <a href="../prompts/" style="color:var(--cyan);font-weight:700;">Ver Pack 50 Prompts por 9 € →</a>
+      </p>
+    </section>
+
+    <!-- TRANSPARENT KO-FI GUIDE (ELIMINATES ENGLISH CHECKOUT SHOCK) -->
+    <section class="card">
+      <h2 class="section-h2">🔒 Qué ocurre exactamente al pulsar el botón (sin sorpresas)</h2>
+      <p class="section-sub">
+        Usamos <strong>Ko-fi</strong> como pasarela oficial de cobro seguro (la plataforma internacional que permite mantener este proyecto sin cuotas mensuales). Como su pantalla aparece en inglés, aquí tienes los 3 pasos exactos:
+      </p>
+
+      <div class="kofi-steps">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div><strong>Pulsa el botón negro «Buy now»</strong><br /><span style="color:var(--muted);">No necesitas crear cuenta ni registrarte en Ko-fi.</span></div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div><strong>Paga con Tarjeta o PayPal</strong><br /><span style="color:var(--muted);">Acepta Visa, Mastercard, Apple/Google Pay y PayPal en 1 minuto (conversión automática si compras fuera de Europa).</span></div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div><strong>Descarga al instante + Correo</strong><br /><span style="color:var(--muted);">Al finalizar verás el enlace de descarga directa y recibirás una copia en tu correo. Si te atascas, me escribes y te lo mando a mano.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section class="card guarantee-box">
+      <h2 class="section-h2">✅ Garantía Humana de 7 Días (Cero Riesgo)</h2>
+      <p style="font-size:0.94rem;color:var(--text);">
+        Descarga los manuales, prueba el Radar en tu PC y léelo con calma. Si durante los primeros <strong>7 días</strong> ves que no es para ti o no te aporta tranquilidad real, responde al correo de compra (o escribe a <strong>neurobitiaoficial@gmail.com</strong>) y te devuelvo el <strong>100 % de tu dinero</strong> sin preguntas ni formularios raros.
+      </p>
+    </section>
+
+    <!-- ANTI-FEAR FAQ -->
+    <section class="card">
+      <h2 class="section-h2">Preguntas frecuentes (sin tecnicismos)</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>¿Y si no sé casi nada de informática o no sé descomprimir un ZIP?</summary>
+          <p>Está escrito justo para personas sin perfil técnico. Además, si al descargarlo te atascas abriendo cualquier archivo, me respondes por correo a <strong>neurobitiaoficial@gmail.com</strong> y te ayudo paso a paso (o te envío los PDFs sueltos directamente).</p>
+        </details>
+        <details>
+          <summary>¿Sirve si uso Mac, solo móvil (Android / iPhone) o un PC antiguo?</summary>
+          <p>Sí. Los 9 PDFs incluyen pasos claros para Windows 10/11, Mac, Android y iPhone, además de la seguridad familiar (WhatsApp, llamadas, banco y copias de fotos). La única herramienta exclusiva de Windows es el extra gratuito <em>Radar Limpiador PC</em>.</p>
+        </details>
+        <details>
+          <summary>¿El Radar Limpiador PC instala algo raro o tiene virus?</summary>
+          <p>No instala nada y funciona 100 % sin internet. Es un guion transparente en texto plano que puedes abrir con el Bloc de notas antes de ejecutarlo. Como no pagamos una firma corporativa anual a Microsoft, Windows puede mostrar un aviso azul preventivo («SmartScreen»): en el manual te enseñamos con capturas cómo verificarlo con total tranquilidad.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pagar con tarjeta normal sin tener cuenta de PayPal ni de Ko-fi?</summary>
+          <p>Sí. En la pantalla de pago de Ko-fi solo tienes que escribir tu correo (para recibir la descarga) y elegir tarjeta bancaria (Visa/Mastercard) o PayPal, sin crear ninguna cuenta.</p>
+        </details>
+        <details>
+          <summary>Soy autónomo, ¿el precio incluye impuestos y puedo pedir justificante/factura?</summary>
+          <p>El precio mostrado (29 € o 39 €) es final, pago único sin cargos ocultos. Tras la compra recibes el recibo oficial de Ko-fi al correo y, si necesitas factura con tus datos fiscales, me escribes a <strong>neurobitiaoficial@gmail.com</strong> con tus datos y te la envío.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <strong>NeuroBitIA</strong> · Responsable: Leonardo Otaiza · Contacto y soporte directo: <a href="mailto:neurobitiaoficial@gmail.com">neurobitiaoficial@gmail.com</a><br />
+      Entrega digital inmediata · Garantía de devolución 7 días · Privacidad: tus datos solo se usan para entregarte el producto y soporte (baja en 1 clic en cualquier momento).
+    </footer>
+  </main>
 </body>
 </html>
