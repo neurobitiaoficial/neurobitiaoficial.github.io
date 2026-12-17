@@ -1,0 +1,44 @@
+name: Verificar integridad web NeuroBitIA (0 EUR)
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 7 * * 0'
+  workflow_dispatch:
+
+jobs:
+  check-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar archivos clave y ausencia de systeme.io en index.html
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          required = [
+            "index.html",
+            "gracias.html",
+            "blindaje/index.html",
+            "prompts/index.html",
+            "radar-demo/index.html",
+            "remoto/index.html",
+            "club/index.html",
+            "herramientas/index.html",
+            "test-mensaje/index.html",
+            "assets/avatar_leonardo.jpg",
+            "assets/preview_radar_pc.png",
+            "assets/preview_victoria_rapida.png",
+            "assets/preview_hoja_nevera.png",
+            "assets/preview_tarjeta_regalo.png",
+          ]
+          missing = [p for p in required if not pathlib.Path(p).exists()]
+          if missing:
+            print("MISSING FILES:", missing)
+            sys.exit(1)
+          idx = pathlib.Path("index.html").read_text(encoding="utf-8")
+          if "systeme.io" in idx:
+            print("ERROR: index.html vuelve a contener enlaces de fuga a systeme.io")
+            sys.exit(1)
+          print("OK: Todos los archivos clave y reglas CRO verificados.")
+          PY
